@@ -1,48 +1,42 @@
 #ifndef KEEPER_H
 #define KEEPER_H
 
-#include "base.h"  // Базовый класс для всех кораблей
-#include "submarine.h"  // Подводная лодка
-#include "sailboat.h"   // Парусник
-#include "boat.h"       // Катер
-#include <fstream>      // Для работы с файлами
-#include <string>       // Для строк
+#include "base.h"
+#include "submarine.h"
+#include "sailboat.h" 
+#include "boat.h"
+#include <fstream>
+#include <string>
 
-// Класс Keeper - контейнер для хранения и управления кораблями
 class Keeper {
 private:
-    Base** data;        // Динамический массив указателей на корабли
-    int size;           // Текущее количество кораблей
-    int capacity;       // Вместимость массива
+    Base** data;
+    int size;
+    int capacity;
 
-    // Приватные вспомогательные методы
-    void resize();      // Увеличить вместимость массива при необходимости
-    void clear();       // Очистить всю память
+    void resize();
+    void clear();
 
 public:
-    // Конструкторы и деструктор
-    Keeper();           // Конструктор по умолчанию
-    Keeper(int cap);    // Конструктор с заданной вместимостью
-    Keeper(const Keeper& other);  // Конструктор копирования
-    ~Keeper();          // Деструктор
+    Keeper();
+    Keeper(int cap);
+    Keeper(const Keeper& other);
+    ~Keeper();
 
-    // Основные методы управления кораблями
-    void add(Base* item);           // Добавить корабль
-    void remove(int index);         // Удалить корабль по индексу
-    void displayAll() const;        // Показать все корабли
-    void edit(int index);           // Редактировать корабль по индексу
+    void add(Base* item);
+    void remove(int index);
+    void displayAll() const;
+    void edit(int index);
 
-    // Работа с файлами
-    void saveToFile(const std::string& filename) const;  // Сохранить в файл
-    void loadFromFile(const std::string& filename);      // Загрузить из файла
+    // ФАЙЛОВЫЕ ОПЕРАЦИИ - сохранить и загрузить данные
+    void saveToFile(const std::string& filename) const;
+    void loadFromFile(const std::string& filename);
 
-    // Вспомогательные методы
-    int getSize() const;            // Получить количество кораблей
-    Base* get(int index) const;     // Получить корабль по индексу
+    int getSize() const;
+    Base* get(int index) const;
 
-    // Перегрузка операторов
-    Keeper& operator=(const Keeper& other);  // Оператор присваивания
-    Base* operator[](int index) const;       // Оператор доступа по индексу
+    Keeper& operator=(const Keeper& other);
+    Base* operator[](int index) const;
 };
 
-#endif // KEEPER_H
+#endif
